@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Breathing Exercise Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="breathing-timer.css">
 </head>
 <body>
 
     <div class="app-layout">
-    
+
         <aside class="sidebar">
             <div class="brand">
                 <span class="brand-icon">🫁</span>
@@ -19,10 +21,10 @@
 
             <div class="form-card">
                 <h3>Timer Settings</h3>
-                
+
                 <div class="input-group">
                     <label for="phaseDuration">Phase Duration (Seconds):</label>
-                    <input type="number" id="phaseDuration"  min="2" max="10">
+                    <input type="number" id="phaseDuration" value="4" min="2" max="10" inputmode="numeric">
                 </div>
 
                 <div class="shortcut-hint">
@@ -30,8 +32,8 @@
                 </div>
 
                 <div class="form-actions">
-                    <button id="startBtn" class="btn-primary">▶ Start</button>
-                    <button id="resetBtn" class="btn-secondary">🔄 Reset</button>
+                    <button type="button" id="startBtn" class="btn-primary">▶ Start</button>
+                    <button type="button" id="resetBtn" class="btn-secondary">🔄 Reset</button>
                 </div>
             </div>
         </aside>
@@ -40,7 +42,7 @@
             <div class="timer-card">
                 <div class="circle-container">
                     <div id="breathCircle" class="breath-circle">
-                        <span id="phaseText">Ready?</span>
+                        <span id="phaseText" role="status">Ready?</span>
                         <span id="timerCountdown">4s</span>
                     </div>
                 </div>
@@ -56,7 +58,8 @@
         </main>
     </div>
 
+    <a href="https://mariam-mousa223.github.io/Portfolio/" class="back-link">Back to Portfolio</a>
+
     <script src="breathing-timer.js"></script>
-      <a href="https://mariam-mousa223.github.io/Portfolio/" class="back-link">Back to Portfolio</a>
 </body>
 </html>

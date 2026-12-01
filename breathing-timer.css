@@ -1,10 +1,16 @@
 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
 
 body {
     background: #090d16;
-    background-image: 
+    background-image:
         radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
         radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.12) 0px, transparent 50%);
+    background-attachment: fixed;
     color: #f8fafc;
     min-height: 100vh;
     padding: 24px;
@@ -14,15 +20,16 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: 380px minmax(0, 1fr);
     gap: 24px;
 }
 
+/* ===== Sidebar ===== */
 .sidebar {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: 380px;
+    min-width: 0;
 }
 
 .brand {
@@ -40,6 +47,7 @@ body {
     background: rgba(30, 41, 59, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 16px;
     padding: 26px;
     display: flex;
@@ -65,11 +73,17 @@ input[type="number"] {
     color: white;
     font-size: 15px;
     outline: none;
+    min-width: 0;
 }
 
 input[type="number"]:focus {
     border-color: #06b6d4;
     box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+input[type="number"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .shortcut-hint {
@@ -99,16 +113,19 @@ button {
 .btn-primary:hover { background: #0891b2; }
 .btn-secondary { background: #334155; color: white; }
 
+/* ===== Timer ===== */
 .main-content {
     display: flex;
     justify-content: center;
     align-items: center;
+    min-width: 0;
 }
 
 .timer-card {
     background: rgba(30, 41, 59, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 20px;
     width: 100%;
     padding: 40px;
@@ -118,9 +135,10 @@ button {
     gap: 30px;
 }
 
+/* كانت 280px ثابتة وبتطلع بره الكارت على الفون */
 .circle-container {
-    width: 280px;
-    height: 280px;
+    width: min(280px, 100%);
+    aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -128,8 +146,8 @@ button {
 }
 
 .breath-circle {
-    width: 180px;
-    height: 180px;
+    width: 64%;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(6, 182, 212, 0.4) 0%, rgba(6, 182, 212, 0.1) 70%);
     border: 2px solid #06b6d4;
@@ -194,29 +212,55 @@ button {
     color: #06b6d4;
     font-size: 18px;
 }
-}
 
+/* ===== Back link ===== */
 .back-link {
     display: inline-block;
-    margin-top: 15px;
-    margin-left: 0px;
+    margin-top: 20px;
     color: #06b6d4;
     text-decoration: none;
     font-weight: 600;
-    
 }
 
 .back-link:hover {
     text-decoration: underline;
 }
+
 .back-link::before {
-  content: "← "; 
-  margin-right: 6px; 
-  display: inline-block;
-  transition: transform 0.2s ease; 
+    content: "← ";
+    margin-right: 6px;
+    display: inline-block;
+    transition: transform 0.2s ease;
 }
 
-
 .back-link:hover::before {
-  transform: translateX(-4px); 
+    transform: translateX(-4px);
+}
+
+/* =====================================================
+   Responsive
+   ===================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+
+    .app-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .timer-card {
+        padding: 28px 16px;
+        gap: 24px;
+    }
+
+    /* 16px يمنع الآيفون من عمل zoom لما تضغطي على الخانة */
+    input[type="number"] {
+        font-size: 16px;
+    }
 }

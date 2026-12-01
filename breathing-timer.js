@@ -1,5 +1,5 @@
 let isRunning = false;
-let currentPhase = 'idle'; 
+let currentPhase = 'idle';
 let phaseDuration = 4;
 let timeLeft = 4;
 let completedCycles = 0;
@@ -13,6 +13,13 @@ const resetBtn = document.getElementById('resetBtn');
 const phaseInput = document.getElementById('phaseDuration');
 const cycleCount = document.getElementById('cycleCount');
 const progressBar = document.getElementById('progressBar');
+
+// يقرأ المدة من الخانة ويقصّها بين 2 و 10 ثواني
+function getDuration() {
+    const value = parseInt(phaseInput.value, 10);
+    if (Number.isNaN(value)) return 4;
+    return Math.min(10, Math.max(2, value));
+}
 
 function toggleTimer() {
     if (isRunning) {
@@ -29,10 +36,12 @@ function startTimer() {
     phaseInput.disabled = true;
 
     if (currentPhase === 'idle') {
-        phaseDuration = parseInt(phaseInput.value) || 4;
+        phaseDuration = getDuration();
+        phaseInput.value = phaseDuration;
         setPhase('inhale');
     }
 
+    clearInterval(timerInterval);
     timerInterval = setInterval(tick, 1000);
 }
 
@@ -46,10 +55,11 @@ function pauseTimer() {
 function resetTimer() {
     pauseTimer();
     currentPhase = 'idle';
-    phaseDuration = parseInt(phaseInput.value) || 4;
+    phaseDuration = getDuration();
+    phaseInput.value = phaseDuration;
     timeLeft = phaseDuration;
     completedCycles = 0;
-    
+
     phaseInput.disabled = false;
     startBtn.textContent = '▶ Start';
     startBtn.style.background = '#06b6d4';
@@ -57,15 +67,15 @@ function resetTimer() {
     timerCountdown.textContent = `${phaseDuration}s`;
     cycleCount.textContent = '0';
     progressBar.style.width = '0%';
-    
+
     breathCircle.className = 'breath-circle';
 }
 
 function tick() {
     timeLeft--;
     timerCountdown.textContent = `${timeLeft}s`;
-    
-    let progressPercentage = ((phaseDuration - timeLeft) / phaseDuration) * 100;
+
+    const progressPercentage = ((phaseDuration - timeLeft) / phaseDuration) * 100;
     progressBar.style.width = `${progressPercentage}%`;
 
     if (timeLeft <= 0) {
@@ -113,13 +123,16 @@ resetBtn.addEventListener('click', resetTimer);
 
 phaseInput.addEventListener('change', () => {
     if (!isRunning) {
-        phaseDuration = parseInt(phaseInput.value) || 4;
+        phaseDuration = getDuration();
+        phaseInput.value = phaseDuration;
         timerCountdown.textContent = `${phaseDuration}s`;
     }
 });
 
+// Space بيشغّل/يوقّف بس لو مفيش خانة أو زرار متحدد (عشان ميتعملش مرتين)
 document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+    const tag = e.target.tagName;
+    if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'BUTTON' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
         e.preventDefault();
         toggleTimer();
     }
